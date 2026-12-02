@@ -1,6 +1,6 @@
 {
   "descricao": "Atualizações do Google que afetam ranqueamento, políticas e recursos de busca. Datas no fuso de Brasília, conforme o painel de status e as notas oficiais. 'fim' nulo = rollout sem data de conclusão registrada aqui. Confira o painel de status antes de concluir algo.",
-  "atualizado_em": "2026-11-12",
+  "atualizado_em": "2026-12-02",
   "fontes_gerais": [
     "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
     "https://developers.google.com/search/updates",
@@ -29,6 +29,10 @@
     {"inicio": "2026-08-31", "fim": null, "tipo": "recurso", "nome": "Controle de exclusão dos recursos de IA generativa no Search Console disponível para todos os sites", "fonte": "https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports"},
     {"inicio": "2026-09-24", "fim": "2026-10-08", "tipo": "spam", "nome": "Spam update de setembro de 2026", "fonte": "https://status.search.google.com/"},
     {"inicio": "2026-10-06", "fim": null, "tipo": "rastreio", "nome": "Documentação de redução do ritmo de rastreio passa a detalhar Retry-After", "fonte": "https://developers.google.com/crawling/docs/changelog"},
-    {"inicio": "2026-10-23", "fim": null, "tipo": "rastreio", "nome": "Especificação do robots.txt recomenda percent-encoding nos caminhos das regras", "fonte": "https://developers.google.com/crawling/docs/changelog"}
+    {"inicio": "2026-10-23", "fim": null, "tipo": "rastreio", "nome": "Especificação do robots.txt recomenda percent-encoding nos caminhos das regras", "fonte": "https://developers.google.com/crawling/docs/changelog"},
+    {"inicio": "2026-11-10", "fim": "2026-11-24", "tipo": "core", "nome": "Core update de novembro de 2026", "fonte": "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc"},
+    {"inicio": "2026-11-23", "fim": null, "tipo": "rastreio", "nome": "Google documenta 12 crawlers e fetchers já existentes (ex.: pageburst, Google-Apps-Script, GoogleImageProxy); APIs-Google passa a fetcher acionado pelo usuário, que ignora o robots.txt", "fonte": "https://developers.google.com/crawling/docs/changelog"},
+    {"inicio": "2026-12-01", "fim": null, "tipo": "recurso", "nome": "Fontes preferidas passam a se chamar Favoritos, com a mesma marca no Search e no Discover", "fonte": "https://developers.google.com/search/docs/appearance/favorites"},
+    {"inicio": "2026-12-01", "fim": null, "tipo": "recurso", "nome": "Parâmetro googsrc=ai-uk identifica cliques de usuários do Reino Unido vindos dos recursos de IA generativa do Search", "fonte": "https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic"}
   ]
 }

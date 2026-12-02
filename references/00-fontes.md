@@ -70,8 +70,10 @@ fonte primária (documentação oficial) a blogs.
 | Spam update | 24/06 a 26/06 |
 | Spam update | 18/08 a 21/08 |
 | Spam update | 24/09 a 08/10 |
+| Core update de novembro | 10/11 a 24/11 |
 
-Core update de maio concluído em 02/06/2026. A lista completa (2024 a 2026, com core, spam,
+Core update de novembro concluído em 24/11/2026. O Google pré-anunciou um core update para
+dezembro de 2026 (ainda sem início no painel em 02/12/2026). A lista completa (2024 a 2026, com core, spam,
 políticas, recursos e rastreio, cada item com fonte oficial) está em `data/atualizacoes-google.json`
 e é usada por `scripts/google_updates.py`. Atualize o arquivo consultando o painel de status do
 Google sempre que for diagnosticar variação de tráfego (pilar 11).

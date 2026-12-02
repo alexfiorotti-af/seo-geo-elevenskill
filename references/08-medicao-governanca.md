@@ -16,6 +16,9 @@
 ```
 Coloque esse canal **acima** de "Referral" na ordem do grupo. Parte do tráfego de IA chega sem
 referenciador (aparece como direto); trate o número como piso.
+Cliques vindos de AI Overviews e AI Mode chegam como Google orgânico; o Google documenta como
+identificar o tráfego do Search pelo cabeçalho Referer e, para usuários do Reino Unido, pelo
+parâmetro `googsrc=ai-uk` na URL (desde dez/2026).
 
 ### Robôs nos logs (padrões de user-agent)
 `Googlebot`, `bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `GPTBot`, `Claude-SearchBot`, `Claude-User`,
