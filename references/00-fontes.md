@@ -1,6 +1,6 @@
 # Fontes e data de referência
 
-Estado do conhecimento desta skill: **novembro de 2026**. Busca muda rápido; antes de afirmar algo
+Estado do conhecimento desta skill: **dezembro de 2026**. Busca muda rápido; antes de afirmar algo
 sobre um recurso, política ou número abaixo, confira se não houve atualização. Prefira sempre a
 fonte primária (documentação oficial) a blogs.
 
@@ -43,6 +43,10 @@ fonte primária (documentação oficial) a blogs.
 | Política de link spam (dentro das políticas de spam: compra/venda, trocas excessivas, automação, publieditorial, diretórios, widgets, fóruns) | https://developers.google.com/search/docs/essentials/spam-policies#link-spam |
 | Qualificar links de saída (`sponsored`, `ugc`, `nofollow` como indicações) | https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links |
 | Ferramenta de rejeição de links (quando usar e quando não usar) | https://support.google.com/webmasters/answer/2648487 |
+| Anomalias de dados no Search Console (erro de registro de impressões de 13/05/2025 a 27/04/2026, que afeta impressões, CTR e posição; cliques não afetados) | https://support.google.com/webmasters/answer/6211453 |
+| Core updates: o que são e o que fazer depois de uma | https://developers.google.com/search/docs/appearance/core-updates |
+| Criar conteúdo útil, confiável e voltado para pessoas | https://developers.google.com/search/docs/fundamentals/creating-helpful-content |
+| Boas práticas de links (rastreáveis, texto âncora, links internos) | https://developers.google.com/search/docs/crawling-indexing/links-crawlable |
 | Apple Business (substituiu o Apple Business Connect em 14/04/2026; gerencia o cartão no Apple Maps) | https://www.apple.com/br/newsroom/2026/03/introducing-apple-business/ |
 
 ## Pesquisas e dados de mercado usados

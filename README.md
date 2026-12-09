@@ -2,13 +2,14 @@
 
 Skill open source (formato Agent Skills: `SKILL.md` + referências + scripts) que ensina uma IA a
 **planejar, implementar e auditar SEO e GEO** em sites, sempre **do back-end para o front-end**,
-em 11 pilares.
+em 11 pilares, e a **subir a posição de páginas** com sprints de ranqueamento medidos.
 
 > **EN:** An open-source Agent Skill for technical SEO and GEO (Generative Engine Optimization:
 > visibility in Google AI Overviews/AI Mode, ChatGPT, Gemini, Claude, Perplexity and Copilot).
 > Back-end first (crawling, indexing, rendering, performance, structured data), then front-end
 > (responsive/semantic HTML, metadata, keyword architecture, citable content), off-page authority
-> (earned links and brand mentions, with a Google-policy traffic light), plus measurement.
+> (earned links and brand mentions, with a Google-policy traffic light), plus measurement and a
+> ranking engine (position bands from Search Console, SERP gap, internal-link opportunities, sprints).
 > Docs are in Brazilian Portuguese; scripts are dependency-free Python.
 
 ## Link building dentro das diretrizes
@@ -17,6 +18,27 @@ A referência `10-autoridade-links-mencoes.md` classifica as táticas de backlin
 (conquistar por mérito), **amarelo** (depende da execução) e **vermelho** (link spam pela política
 do Google: compra, redes de troca de links, automação, PBN, publieditorial pago). A skill nunca
 recomenda táticas vermelhas, e trata menções de marca como prioridade para GEO.
+
+## Motor de ranqueamento (da posição 85 para a primeira página)
+
+Os pilares deixam o site elegível; o modo J (`references/14-ranqueamento.md`) faz a página subir:
+
+1. **Fila pelo Search Console** (`rank_plan.py`): cada par consulta × página numa faixa de posição
+   (1-3, 4-10, 11-20, 21-50, 51-100), com o trabalho daquela faixa e os cliques extras estimados
+   pela curva de CTR **do próprio site**, nunca por tabela genérica. Aponta página errada
+   ranqueando e canibalização.
+2. **Diagnóstico em 8 perguntas**, na ordem em que o gargalo aparece: indexação → página certa →
+   canibalização → tipo de página → cobertura → ganho de informação → links internos → autoridade.
+3. **Lacuna contra a SERP** (`serp_gap.py`): tipo de página que domina o top 10, subtemas,
+   perguntas, formatos e frescor que faltam na sua página.
+4. **Links internos** (`internal_links.py`): onde colocar links para a página-alvo, começando
+   pelas páginas mais fortes (inclusive as que recebem links externos).
+5. **Sprint medido** (`templates/sprint-de-ranqueamento.md`): linha de base, uma mudança por vez,
+   3 a 4 semanas sem mexer, medição que separa demanda, posição e CTR, avisos de core update e da
+   anomalia de impressões do Search Console, regra de parada.
+
+Sem promessa de posição e sem atalho fora das diretrizes: o método ataca o gargalo real de cada
+página e mede o resultado.
 
 ## Por que back-end primeiro
 
@@ -46,7 +68,7 @@ bonito ou texto otimizado faz diferença. Por isso os pilares 1 a 6 vêm antes d
 ```
 SKILL.md                     instruções principais (modos de trabalho, regras, ferramentas)
 references/                  um arquivo por grupo de pilares, carregado sob demanda
-  00-fontes.md               fontes oficiais e linha do tempo de atualizações (nov/2026)
+  00-fontes.md               fontes oficiais e linha do tempo de atualizações (dez/2026)
   01-players-e-tecnologias.md
   02-backend-rastreio-indexacao.md
   03-backend-performance-dados-estruturados.md
@@ -60,11 +82,12 @@ references/                  um arquivo por grupo de pilares, carregado sob dema
   11-seo-local.md            perfis (Google, Apple, Bing), NAP, citações, avaliações, páginas por unidade
   12-internacional-hreflang.md   estrutura por idioma/país, hreflang recíproco, tradução, GEO multilíngue
   13-ecommerce.md            filtros, paginação, ciclo de vida do produto, Product/Offer, feed, compra por agentes
+  14-ranqueamento.md         motor de ranqueamento: diagnóstico, trabalho por faixa de posição, sprint, cluster, links internos
 data/atualizacoes-google.json    atualizações do Google (core, spam, políticas, recursos, rastreio) com fonte oficial
-templates/                   robots.txt, llms.txt, <head>, JSON-LD, mapa de palavras-chave, brief, relatório,
+templates/                   robots.txt, llms.txt, <head>, JSON-LD, mapa de palavras-chave, brief, relatório, sprint de ranqueamento,
                              modelos de abordagem (PT/EN), prospecção de links, citações locais,
                              amostragem de IA, marca do relatório (exemplo)
-scripts/                     20 ferramentas de auditoria e validação (Python 3.9+, só biblioteca padrão)
+scripts/                     23 ferramentas de auditoria, ranqueamento e validação (Python 3.9+, só biblioteca padrão)
 tests/                       testes com servidor HTTP local e fixtures fictícios
 ```
 
@@ -97,6 +120,13 @@ python3 scripts/gsc_opportunities.py Consultas.csv --marca "suamarca"     # quas
 python3 scripts/cluster_serp.py serps.csv --mapa mapa.csv                  # agrupar palavras por intenção (SERP)
 python3 scripts/ai_visibility.py amostragem.csv                            # taxa de citação da marca nas IAs
 python3 scripts/google_updates.py cruzar datas.csv                         # quedas × atualizações do Google
+
+# ranqueamento (modo J)
+python3 scripts/rank_plan.py consultas-paginas.csv --marca "suamarca" --mapa mapa.csv   # fila de sprints por faixa
+python3 scripts/rank_plan.py atual.csv --anterior anterior.csv --janela 2026-11-01:2026-11-28 \
+    --janela-anterior 2026-10-04:2026-10-31                                # o que mudou: demanda × posição × CTR
+python3 scripts/serp_gap.py "consulta" https://seusite.com.br/pagina/ serp.csv          # sua página × top 10
+python3 scripts/internal_links.py https://seusite.com.br --alvo https://seusite.com.br/pagina/ --termo "assunto"
 
 # monitoramento e relatório
 python3 scripts/drift.py foto --sitemap https://seusite.com.br/sitemap.xml --saida relatorios/antes.json
@@ -140,7 +170,12 @@ a data, e rode os testes.
 A cobertura de servidor, robôs de IA, citabilidade, schema, SEO local, hreflang, monitoramento e
 relatórios foi ampliada depois de comparar esta skill com dois projetos abertos (MIT) que valem a
 visita: [claude-seo](https://github.com/AgriciDaniel/claude-seo) e
-[geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude). Nenhum código foi copiado:
+[geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude). O motor de ranqueamento
+(dez/2026) se inspirou também na análise de SERP por tipo de página (SXO) do claude-seo, na curva de
+CTR do próprio site e na decomposição de tráfego do
+[amazing-seo-skill](https://github.com/metawhisp/amazing-seo-skill) (Apache 2.0) e no "rankings
+push" e na leitura do gargalo de links do
+[marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT). Nenhum código foi copiado:
 as ferramentas daqui seguem o padrão desta skill (sem dependências, sem chamadas a serviços pagos,
 documentação em pt-BR e fontes oficiais datadas).
 

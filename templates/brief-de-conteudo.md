@@ -11,8 +11,19 @@
 - **Intenção:** informacional | comparativa | transacional | local
 - **Palavra principal:**
 - **Secundárias e sinônimos (mesma intenção):**
-- **O que ranqueia hoje para o termo (tipo de página, formato, lacunas):**
+- **O que ranqueia hoje para o termo:** rode `scripts/serp_gap.py` com o top 10
+  - Tipo de página dominante (e consenso):
+  - Subtemas e perguntas que o topo cobre:
+  - Formatos esperados (tabela, lista, vídeo, ferramenta):
+  - Mediana de palavras e frescor do topo (referência, não meta):
 - **URL existente que já atende essa intenção?** (se sim, atualizar em vez de criar)
+
+## Ganho de informação (obrigatório)
+Uma frase: o que esta página terá que **nenhuma** das que ranqueiam tem. "Mais completo" ou
+"melhor formatado" não vale. Exemplos válidos: dado próprio, caso real com números autorizados,
+ferramenta/calculadora, comparação com critério declarado, experiência de quem executa o serviço.
+Se não der para escrever essa frase, não escreva a página: você vai, no máximo, empatar.
+- **Ganho de informação:**
 
 ## Metadados (pilar 8)
 - **Title (≤ ~580 px):**
@@ -36,7 +47,7 @@ indicação, cuidados, como escolher):
 - Imagens/vídeos próprios:
 
 ## Links internos
-- **Recebe link de (2 ou mais):**
+- **Recebe link de (3 ou mais, contextuais, de páginas fortes; use `scripts/internal_links.py`):**
 - **Aponta para (serviço/conversão + satélites relacionados):**
 
 ## Dados estruturados (pilar 6)
@@ -52,4 +63,5 @@ indicação, cuidados, como escolher):
 - [ ] `scripts/audit_page.py` sem erros na versão de homologação
 - [ ] Nenhum dado, depoimento ou estatística inventado
 - [ ] Links de entrada adicionados nas páginas antigas
+- [ ] Linha de base registrada em `templates/sprint-de-ranqueamento.md` (se a página disputa uma consulta)
 - [ ] Sitemap atualizado + IndexNow + pedido de indexação no Search Console

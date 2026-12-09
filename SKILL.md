@@ -1,6 +1,6 @@
 ---
 name: seo-geo-elevenskill
-description: Planeja, implementa e audita SEO e GEO (otimização para buscadores e para motores de resposta com IA como AI Overviews, AI Mode, ChatGPT, Perplexity, Claude e Copilot) em sites, sempre do back-end para o front-end. Usar ao criar ou revisar um site, página, robots.txt, sitemap, llms.txt, dados estruturados, títulos, meta descriptions, metatags, mapa de palavras-chave, arquitetura de conteúdo, citabilidade, Core Web Vitals, visibilidade em IA, backlinks, link building, menções de marca, SEO local e NAP, hreflang e sites multilíngues, SEO de e-commerce, relatório de SEO para cliente, monitoramento após deploy ou ao diagnosticar queda de tráfego orgânico. Also triggers on "SEO audit", "technical SEO", "GEO", "AEO", "AI search visibility", "schema markup", "meta tags", "backlinks", "link building", "site crawl", "local SEO", "hreflang", "ecommerce SEO", "SEO report".
+description: Planeja, implementa e audita SEO e GEO (buscadores e motores de resposta com IA: AI Overviews, AI Mode, ChatGPT, Perplexity, Claude, Copilot) do back-end para o front-end, e sobe a posição de páginas com sprints de ranqueamento. Usar ao criar ou revisar site ou página, robots.txt, sitemap, llms.txt, dados estruturados, títulos e meta descriptions, palavras-chave e arquitetura de conteúdo, citabilidade, Core Web Vitals, visibilidade em IA, backlinks e menções, SEO local, hreflang, e-commerce, relatório para cliente, monitoramento, queda de tráfego, ou para subir posições (página na posição 85, quase lá, canibalização, links internos, lacuna contra a SERP). Also triggers on "SEO audit", "technical SEO", "GEO", "AEO", "AI search visibility", "schema markup", "backlinks", "local SEO", "hreflang", "rank higher", "improve rankings", "striking distance", "SERP gap", "internal linking".
 license: MIT
 ---
 
@@ -32,6 +32,9 @@ Não existe atalho "só para IA" que compense um site tecnicamente fraco.
 | 9 | Front-end | Palavras-chave, intenção e arquitetura de conteúdo (páginas que movimentam o site) | `references/06-palavras-chave-conteudo.md` |
 | 10 | Front-end + fora do site | GEO e autoridade: conteúdo citável, entidade e autoria (10a); links e menções conquistados (10b) | `references/07-geo-motores-de-resposta.md` e `references/10-autoridade-links-mencoes.md` |
 | 11 | Transversal | Medição, governança e políticas de spam | `references/08-medicao-governanca.md` |
+
+Motor de ranqueamento (subir a posição de páginas que já existem ou de uma página nova numa consulta
+disputada): `references/14-ranqueamento.md` (modo J).
 
 Especialidades (leia quando o site for desse tipo):
 - Negócio local (endereço ou área de atendimento): `references/11-seo-local.md`.
@@ -74,8 +77,9 @@ diga qual assumiu na primeira linha da resposta.
    `scripts/lint_schema.py` e, nas de conteúdo, `scripts/analyze_content.py` (citabilidade,
    legibilidade, autor, datas). Negócio local: `scripts/check_local.py` (NAP). Dados de campo:
    `scripts/pagespeed.py`.
-4. Com acesso ao Search Console: `scripts/gsc_opportunities.py` na exportação de Desempenho e
-   `scripts/verify_backlinks.py destinos`/`origens` na exportação de Links.
+4. Com acesso ao Search Console: `scripts/rank_plan.py` na exportação de Desempenho com consulta e
+   página (faixas de posição, cliques extras pela curva de CTR do site, página errada,
+   canibalização) e `scripts/verify_backlinks.py destinos`/`origens` na exportação de Links.
 5. Revise os pilares 1 → 11 contra a checklist de cada referência (e a especialidade, se houver).
 6. Entregue com `templates/relatorio-auditoria.md` ou gere o relatório consolidado (modo H):
    achados ordenados por **impacto × esforço**, cada um com evidência (URL, trecho, saída do
@@ -85,10 +89,14 @@ diga qual assumiu na primeira linha da resposta.
 ### Modo C: página ou conteúdo novo
 1. Defina a intenção e a palavra-chave principal (pilar 9). Confira se outra URL já atende
    essa intenção; se sim, melhore a existente em vez de criar outra (evita canibalização).
-2. Gere o brief com `templates/brief-de-conteudo.md`.
+2. Leia o topo da SERP com `scripts/serp_gap.py` (tipo de página dominante, subtemas, perguntas,
+   formatos) e gere o brief com `templates/brief-de-conteudo.md`, incluindo a frase de ganho de
+   informação. Sem essa frase, não escreva a página.
 3. Escreva title, meta description, H1 e slug pela metodologia do pilar 8.
 4. Aplique a estrutura citável do pilar 10 e o JSON-LD do tipo certo (pilar 6).
-5. Liste os links internos de entrada e de saída (pilar 9) e, ao publicar, atualize sitemap e IndexNow.
+5. Liste os links internos de entrada (3+ contextuais, de páginas fortes: `scripts/internal_links.py`)
+   e de saída (pilar 9) e, ao publicar, atualize sitemap e IndexNow. Siga o checklist de página nova
+   da seção 11 de `references/14-ranqueamento.md`.
 
 ### Modo D: metadados em lote
 Monte (ou receba) um CSV no formato de `templates/mapa-de-palavras-chave.csv`, preencha title e
@@ -116,7 +124,7 @@ do Search Console), só então trate conteúdo.
    `scripts/drift.py foto --sitemap ... --saida relatorios/<data>.json` (fora do Git).
 2. A cada deploy ou semanalmente: `drift.py comparar` (noindex, canonical, title, JSON-LD, texto
    no HTML, redirects). ERRO = corrigir antes de qualquer outra tarefa.
-3. Mensal: `gsc_opportunities.py`, amostragem de IA com `templates/amostragem-ia.csv` +
+3. Mensal: `rank_plan.py --anterior` (sprints em andamento e nova fila), amostragem de IA com `templates/amostragem-ia.csv` +
    `scripts/ai_visibility.py`, `crawl_site.py` e `google_updates.py listar --desde <último mês>`.
 
 ### Modo H: relatório para cliente
@@ -133,6 +141,27 @@ do Search Console), só então trate conteúdo.
 Leia `references/11-seo-local.md`. Perfis (Google, Apple, Bing) → NAP idêntico (`check_local.py`
 com a planilha `templates/citacoes-locais.csv`) → página por unidade com `LocalBusiness` →
 avaliações sem incentivo → autoridade local (pilar 10b) → medição com UTM no perfil.
+
+### Modo J: subir posições (sprint de ranqueamento)
+Para "minha página está na posição 85", "quero a primeira página para X" ou "o que fazer para
+ranquear melhor". Leia `references/14-ranqueamento.md`.
+1. **Fila:** `scripts/rank_plan.py` na exportação do Search Console com consulta e página
+   (`--marca`, `--mapa` com prioridade, `--volume` para consultas acima da posição 20). Escolha
+   3 a 5 pares consulta × página do topo do sprint.
+2. **Linha de base** de cada par em `templates/sprint-de-ranqueamento.md`.
+3. **Diagnóstico em 8 perguntas, nesta ordem** (indexação → página certa → canibalização → tipo de
+   página → cobertura → ganho de informação → links internos → autoridade). O gargalo é a primeira
+   resposta "não". Ferramentas: `audit_page.py`/`check_server.py`, `rank_plan.py`, `serp_gap.py`,
+   `internal_links.py --alvo --termo [--links-externos]`, pilar 10b para autoridade.
+4. **Trabalho pela faixa:** 1-3 só snippet; 4-20 mudança mínima que fecha a lacuna + links internos;
+   21-50 reforma + cluster de apoio; 51-100 reposicionar (página dedicada ou reconstrução) + cluster +
+   autoridade; fora do top 100, página nova (modo C).
+5. **Publicar** (sitemap, IndexNow, indexação pedida uma vez) e **não mexer por 3 a 4 semanas**.
+6. **Medir** com `rank_plan.py --anterior --janela --janela-anterior` (separa demanda, posição e CTR
+   na mesma posição; avisa core update e a anomalia de impressões do Search Console).
+7. **Decidir:** subiu → próxima alavanca; duas rodadas de conteúdo sem efeito → pare de editar, o
+   limite é intenção ou autoridade.
+Nunca prometa posição ao cliente: prometa o processo, as entregas e a medição.
 
 ## Briefing mínimo
 
@@ -187,6 +216,9 @@ Pergunte apenas o que não der para descobrir sozinho (no código, no site ou na
 | `scripts/drift.py` | `foto` e `comparar`: detecta noindex, canonical, title, JSON-LD e texto que mudaram entre duas datas | `python3 scripts/drift.py comparar relatorios/antes.json` |
 | `scripts/google_updates.py` | `listar` atualizações do Google (data/atualizacoes-google.json) e `cruzar` com a série diária do Search Console | `python3 scripts/google_updates.py cruzar datas.csv` |
 | `scripts/gsc_opportunities.py` | Exportação do Search Console: quase lá (4 a 20), CTR abaixo do padrão do site, canibalização, perguntas, marca × sem marca | `python3 scripts/gsc_opportunities.py Consultas.csv --marca aurora` |
+| `scripts/rank_plan.py` | Plano de ranqueamento (consulta + página): faixas 1-3 a 51-100 com o trabalho de cada uma, cliques extras pela curva de CTR do próprio site, página errada, canibalização; com `--anterior`, variação dividida em demanda × posição × CTR; avisos de core update e da anomalia do GSC | `python3 scripts/rank_plan.py atual.csv --anterior anterior.csv --mapa mapa.csv --marca aurora` |
+| `scripts/serp_gap.py` | Sua página × top 10 da consulta (URLs que você informa): tipo de página dominante, subtemas e perguntas que faltam, formatos, JSON-LD, profundidade, frescor, consulta no title/H1 | `python3 scripts/serp_gap.py "consulta" https://dominio.com/pagina/ serp.csv` |
+| `scripts/internal_links.py` | Links internos contextuais (corpo × menu/rodapé) da página-alvo, âncoras, profundidade e onde colocar novos links (páginas que já falam do assunto, das mais fortes para as mais fracas) | `python3 scripts/internal_links.py https://dominio.com --alvo URL --termo "assunto"` |
 | `scripts/cluster_serp.py` | Agrupa palavras pela sobreposição de URLs no top 10 (mesma intenção = mesma página) e confere o mapa | `python3 scripts/cluster_serp.py serps.csv --mapa mapa.csv` |
 | `scripts/ai_visibility.py` | Resume a amostragem manual de IA: taxa de citação por plataforma/mês, concorrentes, domínios-fonte | `python3 scripts/ai_visibility.py amostragem.csv` |
 | `scripts/pagespeed.py` | Core Web Vitals de campo (CrUX) e laboratório pela API do PageSpeed. Chave opcional via `PAGESPEED_API_KEY` | `python3 scripts/pagespeed.py https://dominio.com/` |

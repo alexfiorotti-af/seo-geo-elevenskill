@@ -64,6 +64,9 @@ Regras do mapa:
 - Links no corpo do texto pesam mais que em menu e rodapé.
 - Breadcrumbs em todas as páginas internas (com `BreadcrumbList`).
 - Revise páginas antigas ao publicar: acrescente links para o conteúdo novo.
+- Para achar onde colocar links para uma página que precisa subir (e quais páginas doam mais
+  autoridade), use `scripts/internal_links.py --alvo URL --termo "assunto"`. Método completo de
+  ranqueamento em `14-ranqueamento.md`.
 
 ## 5. Páginas que movimentam o site
 

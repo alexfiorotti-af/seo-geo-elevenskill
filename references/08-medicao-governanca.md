@@ -71,7 +71,7 @@ Links pagos ou patrocinados são permitidos com `rel="sponsored"` (e `rel="ugc"`
 | A cada publicação | Title/description no lint; JSON-LD validado; links internos de entrada; sitemap atualizado; IndexNow enviado; pedido de indexação no GSC para páginas importantes |
 | Semanal | Erros novos no GSC (indexação, ações manuais, segurança) |
 | A cada deploy | `drift.py comparar` contra a última foto das páginas-chave (noindex, canonical, title, JSON-LD, texto no HTML) |
-| Mensal | `gsc_opportunities.py` na exportação de Desempenho (quase lá, CTR abaixo do padrão do site, canibalização, perguntas); amostragem de IA + `ai_visibility.py`; `crawl_site.py` (links quebrados, órfãs, hreflang); exportar Links do Search Console e rodar `verify_backlinks.py destinos` e `origens`; alertas de menção da marca; relatório consolidado com `report.py --anterior` |
+| Mensal | `rank_plan.py --anterior` na exportação de Desempenho com consulta e página (fila de sprints, resultado dos sprints em andamento, página errada, canibalização; ver `14-ranqueamento.md`) e `gsc_opportunities.py` (perguntas, marca × sem marca); amostragem de IA + `ai_visibility.py`; `crawl_site.py` (links quebrados, órfãs, hreflang); exportar Links do Search Console e rodar `verify_backlinks.py destinos` e `origens`; alertas de menção da marca; relatório consolidado com `report.py --anterior` |
 | Trimestral | Revisão do mapa de palavras-chave, canibalização, poda e atualização de conteúdo; auditoria completa com os scripts; revisão do plano de autoridade (o que trouxe links e menções, o que não trouxe) |
 | Após atualização do Google | Esperar a conclusão do rollout + 1 semana antes de concluir algo; comparar períodos equivalentes |
 
