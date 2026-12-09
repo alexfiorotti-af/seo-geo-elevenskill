@@ -255,3 +255,27 @@ class TestInternalLinks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDiagnosticoDeDominio(unittest.TestCase):
+    def _rows(self, positions):
+        return [{"consulta": f"consulta {i}", "pagina": f"https://ex.com/p{i % 3}/", "cliques": 0,
+                 "impressoes": 40, "ctr": 0.0, "posicao": p} for i, p in enumerate(positions)]
+
+    def test_site_inteiro_alem_da_50_vira_diagnostico_de_dominio(self):
+        r = rank_plan.plan(self._rows([85, 90, 72, 95, 60, 88, 91, 77, 99, 15]), [], 20, 25)
+        self.assertIsNotNone(r["diagnostico"])
+        self.assertEqual(r["diagnostico"]["tipo"], "dominio")
+        self.assertAlmostEqual(r["diagnostico"]["parcela_alem_da_50"], 0.9)
+        md = rank_plan.to_md(r)
+        self.assertIn("Diagnóstico do conjunto", md)
+        self.assertIn("Por página", md)
+        # o texto longo do trabalho aparece uma vez por faixa; os demais itens apontam para ele
+        self.assertEqual(md.count("Quase sempre a página não é a resposta"), 1)
+        self.assertIn("(como no item 1)", md)
+
+    def test_site_com_top20_nao_dispara(self):
+        r = rank_plan.plan(self._rows([5, 8, 12, 15, 30, 60]), [], 20, 25)
+        self.assertIsNone(r["diagnostico"])
+        pag = {p["pagina"]: p for p in r["paginas"]}
+        self.assertIn("posicao_media", next(iter(pag.values())))

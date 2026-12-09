@@ -66,6 +66,18 @@ ou quase iguais, conteúdo produzido em escala sem valor, temas fora da especial
 (sinal fraco de autoridade tópica), autoria sem credencial em tema de saúde, dinheiro ou direito.
 Isso puxa o site todo para baixo e não se resolve página por página (pilar 11).
 
+**Site inteiro além da posição 50 (diagnóstico de domínio).** Quando 80% ou mais das impressões estão
+em 51-100 em todas as páginas ao mesmo tempo, o problema não é o texto de uma página: é o domínio.
+`rank_plan.py` mostra isso na seção "Diagnóstico do conjunto". Confirme no Search Console, nesta
+ordem: (1) há quantos dias o site tem dados (Desempenho, 16 meses, por dia); (2) relatório **Links →
+Links externos** (zero ou quase zero é o gargalo); (3) Indexação → "Detectada, mas não indexada"
+(páginas que o Google nem rastreou: falta de links internos e de confiança no domínio); (4) negócio
+local: perfil da empresa no Google verificado em cada cidade-alvo. Ordem de trabalho: corrigir
+indexação → base de autoridade (perfil da empresa, citações, parceiros, clientes que creditam o
+site) → consultas de cauda longa e nicho onde a concorrência é menor → só então as consultas
+principais. Página de cidade sem endereço nem prova local na cidade raramente chega ao top 10 da
+consulta principal ("web design austin"): use-a para a cauda longa e para o nicho do negócio.
+
 ## 4. O trabalho por faixa de posição
 
 `rank_plan.py` classifica cada par consulta × página e ordena o sprint por cliques extras estimados

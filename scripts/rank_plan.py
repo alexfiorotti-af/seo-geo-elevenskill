@@ -253,12 +253,33 @@ def plan(rows, brand, min_imp, top, mapa=None, volume=None, alvo=None) -> Dict[s
                                                 "faixas": defaultdict(int), "melhor_consulta": None})
             p["consultas"] += 1
             p["impressoes"] += it["impressoes"]
+            p["_pos_x_imp"] = p.get("_pos_x_imp", 0.0) + it["posicao"] * it["impressoes"]
             p["cliques"] += it["cliques"]
             p["faixas"][it["faixa"]] += 1
             if p["melhor_consulta"] is None or it["impressoes"] > p["melhor_consulta"]["impressoes"]:
                 p["melhor_consulta"] = {"consulta": it["consulta"], "posicao": it["posicao"], "impressoes": it["impressoes"]}
         for p in pages.values():
             p["faixas"] = dict(p["faixas"])
+            p["posicao_media"] = round(p.pop("_pos_x_imp", 0.0) / p["impressoes"], 1) if p["impressoes"] else None
+
+    # diagnóstico de conjunto: quando quase tudo está além da página 5, o gargalo é o domínio, não a página
+    total_imp = sum(b["impressoes"] for b in by_band.values())
+    deep = sum(by_band.get(b, {}).get("impressoes", 0) for b in ("51-100", "100+"))
+    top20 = sum(by_band.get(b, {}).get("impressoes", 0) for b in ("1-3", "4-10", "11-20"))
+    diagnostico = None
+    if total_imp and deep / total_imp >= 0.8:
+        diagnostico = {
+            "tipo": "dominio",
+            "parcela_alem_da_50": round(deep / total_imp, 3),
+            "parcela_top20": round(top20 / total_imp, 3),
+            "texto": ("Quase todas as impressões estão além da posição 50, em todas as páginas ao mesmo tempo. "
+                      "Quando o padrão é do site inteiro, o gargalo é o domínio (confiança e autoridade: links "
+                      "externos, perfil da empresa no Google, citações, idade), não o texto de uma página. Antes de "
+                      "reescrever páginas, confira no Search Console: links externos (relatório Links), páginas "
+                      "'detectadas, mas não indexadas' e há quantos dias o site tem dados. Em paralelo, escolha "
+                      "consultas de cauda longa e nicho onde a concorrência é menor para ganhar as primeiras "
+                      "posições e cliques."),
+        }
 
     focus = None
     if alvo:
@@ -275,6 +296,7 @@ def plan(rows, brand, min_imp, top, mapa=None, volume=None, alvo=None) -> Dict[s
         "pagina_errada": wrong,
         "canibalizacao": cannibal[:top],
         "paginas": sorted(pages.values(), key=lambda p: -p["impressoes"])[:top],
+        "diagnostico": diagnostico,
         "foco": focus,
     }
 
@@ -378,6 +400,20 @@ def to_md(r: Dict[str, Any]) -> str:
             v = r["por_faixa"][b]
             out.append(f"| {b} | {v['consultas']} | {fmt_int(v['impressoes'])} | {fmt_int(v['cliques'])} |")
     out.append("")
+    if r.get("diagnostico"):
+        d = r["diagnostico"]
+        out += ["## Diagnóstico do conjunto", "",
+                f"{d['parcela_alem_da_50']:.0%} das impressões estão além da posição 50 e {d['parcela_top20']:.0%} no top 20. "
+                + d["texto"], ""]
+    if r.get("paginas"):
+        out += ["## Por página (sem marca)", "", "| Página | Consultas | Impressões | Cliques | Posição média | Consulta principal |",
+                "|---|---|---|---|---|---|"]
+        for p in r["paginas"]:
+            mc = p["melhor_consulta"] or {}
+            out.append(f"| {p['pagina'] or '(sem página)'} | {p['consultas']} | {fmt_int(p['impressoes'])} | "
+                       f"{fmt_int(p['cliques'])} | {p.get('posicao_media') or '-'} | "
+                       f"{mc.get('consulta', '-')} (pos. {mc.get('posicao', '-')}) |")
+        out.append("")
     if r.get("foco"):
         f = r["foco"]
         out += [f"## Foco: \"{f['alvo']}\"", ""]
@@ -391,6 +427,7 @@ def to_md(r: Dict[str, Any]) -> str:
     out += ["## Sprint: o que trabalhar primeiro", ""]
     if not r["sprint"]:
         out.append("Nada acima do mínimo de impressões. Baixe o --min-impressoes ou use uma janela maior.")
+    explained: Dict[str, int] = {}
     for i, it in enumerate(r["sprint"], 1):
         extra = it["cliques_extras_estimados"]
         if not extra:
@@ -403,7 +440,9 @@ def to_md(r: Dict[str, Any]) -> str:
             gain += " · impressões subestimam a demanda nesta faixa (informe --volume)"
         out += [f"{i}. **{it['consulta']}** → {it['pagina'] or '(sem página)'}",
                 f"   pos. {it['posicao']} ({it['faixa']}) · {it['impressoes']} impr. · CTR {it['ctr']:.1%}{gain}",
-                f"   Trabalho: {it['trabalho']}. {it['como']}"]
+                (f"   Trabalho: {it['trabalho']} (como no item {explained[it['faixa']]})."
+                 if it["faixa"] in explained else f"   Trabalho: {it['trabalho']}. {it['como']}")]
+        explained.setdefault(it["faixa"], i)
     out.append("")
     if r["pagina_errada"]:
         out += ["## Página errada ranqueando (pelo mapa de palavras-chave)", ""]
